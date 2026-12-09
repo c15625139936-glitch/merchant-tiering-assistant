@@ -88,19 +88,23 @@ class MerchantOpsAssistant:
 
     def _log(self, query: str, reply: str, status: str,
              tier: Optional[str], merchant_id: Optional[str]) -> None:
-        LOG_DIR.mkdir(parents=True, exist_ok=True)
-        record = {
-            "ts": datetime.datetime.utcnow().isoformat() + "Z",
-            "prompt_version": PROMPT_VERSION,
-            "status": status,
-            "tier": tier,
-            "merchant_id": merchant_id,
-            "latency_ms": 0,
-            "user": query,
-            "reply": reply,
-        }
-        with LOG_PATH.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        try:
+            LOG_DIR.mkdir(parents=True, exist_ok=True)
+            record = {
+                "ts": datetime.datetime.utcnow().isoformat() + "Z",
+                "prompt_version": PROMPT_VERSION,
+                "status": status,
+                "tier": tier,
+                "merchant_id": merchant_id,
+                "latency_ms": 0,
+                "user": query,
+                "reply": reply,
+            }
+            with LOG_PATH.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        except OSError:
+            # 托管环境目录只读时，日志可静默降级，不阻断主流程。
+            pass
 
 
 def run_eval(samples_path: str | Path) -> Dict[str, Any]:
