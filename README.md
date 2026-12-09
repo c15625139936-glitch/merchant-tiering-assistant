@@ -2,7 +2,7 @@
 title: Merchant Tiering Assistant (streamlit)
 sdk: streamlit
 app_file: app.py
-url:https://merchant-tiering-assistant-greaeun94xkqdrj7m5wprf.streamlit.app/
+url: https://merchant-tiering-assistant-greaeun94xkqdrj7m5wprf.streamlit.app/
 ---
 
 # 商家分层运营助手 · 生态运营作品集 Demo
