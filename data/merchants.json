@@ -1,0 +1,98 @@
+[
+  {
+    "id": "M001",
+    "name": "浪尖水上运动用品厂",
+    "category": "水上运动",
+    "monthly_gmv_usd": 120000,
+    "growth_rate": 35,
+    "active_sku": 86,
+    "fulfillment_otd": 93,
+    "compliance_status": "ok",
+    "creator_cooperation": true,
+    "notes": "产业带源头工厂，品牌转型中，已稳定合作头部达人"
+  },
+  {
+    "id": "M002",
+    "name": "麓峰高尔夫具",
+    "category": "高尔夫",
+    "monthly_gmv_usd": 108000,
+    "growth_rate": 32,
+    "active_sku": 64,
+    "fulfillment_otd": 91,
+    "compliance_status": "ok",
+    "creator_cooperation": true,
+    "notes": "品牌款占比高，复购稳定，可做标杆案例"
+  },
+  {
+    "id": "M003",
+    "name": "悦海户外装备",
+    "category": "户外装备",
+    "monthly_gmv_usd": 42000,
+    "growth_rate": 22,
+    "active_sku": 45,
+    "fulfillment_otd": 88,
+    "compliance_status": "ok",
+    "creator_cooperation": false,
+    "notes": "腰部稳定商家，尚未接入达人带货"
+  },
+  {
+    "id": "M004",
+    "name": "疾风桨板配件",
+    "category": "水上运动",
+    "monthly_gmv_usd": 31000,
+    "growth_rate": 25,
+    "active_sku": 38,
+    "fulfillment_otd": 85,
+    "compliance_status": "ok",
+    "creator_cooperation": true,
+    "notes": "增速快，履约时效待提升"
+  },
+  {
+    "id": "M005",
+    "name": "轻舟充气船",
+    "category": "水上运动",
+    "monthly_gmv_usd": 12000,
+    "growth_rate": 8,
+    "active_sku": 22,
+    "fulfillment_otd": 82,
+    "compliance_status": "ok",
+    "creator_cooperation": false,
+    "notes": "刚动销，品类单一，需要孵化 SOP"
+  },
+  {
+    "id": "M006",
+    "name": "岸线露营家具",
+    "category": "露营",
+    "monthly_gmv_usd": 8000,
+    "growth_rate": 12,
+    "active_sku": 18,
+    "fulfillment_otd": 80,
+    "compliance_status": "ok",
+    "creator_cooperation": false,
+    "notes": "新入驻商家，SKU 少，内容素材不足"
+  },
+  {
+    "id": "M007",
+    "name": "白牌泳具批发",
+    "category": "水上运动",
+    "monthly_gmv_usd": 2000,
+    "growth_rate": -5,
+    "active_sku": 12,
+    "fulfillment_otd": 70,
+    "compliance_status": "ok",
+    "creator_cooperation": false,
+    "notes": "低价白牌，动销下滑，无达人合作"
+  },
+  {
+    "id": "M008",
+    "name": "某跨境百货",
+    "category": "综合百货",
+    "monthly_gmv_usd": 4000,
+    "growth_rate": 0,
+    "active_sku": 15,
+    "fulfillment_otd": 75,
+    "compliance_status": "pending",
+    "creator_cooperation": false,
+    "notes": "资质合规待整改，暂不进入资源扶持池"
+  }
+]
