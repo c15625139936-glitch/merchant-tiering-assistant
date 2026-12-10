@@ -9,7 +9,7 @@ url: https://merchant-tiering-assistant-greaeun94xkqdrj7m5wprf.streamlit.app/
 
 把电商/产业带商家的分层运营流程产品化：输入商家名称、ID 或品类关键词，
 系统基于样本知识库与确定性规则，输出 **S/A/B/C 分层标签、判定依据、对应打法和知识库口径**。
-配套 Gradio / Streamlit 双界面、请求日志、离线评测，可直接部署到 Hugging Face Spaces 作为作品集。
+配套请求日志与离线评测，可直接部署到 Hugging Face Spaces 作为作品集。
 
 > 样本数据为虚构示例，仅用于演示产品逻辑，不对应真实商家或真实经营数据。
 
@@ -29,41 +29,36 @@ url: https://merchant-tiering-assistant-greaeun94xkqdrj7m5wprf.streamlit.app/
 - **知识库口径**：检索对应层级的准入条件、运营策略、关注指标并附在结果中。
 - **分层画像**：GMV、增速、活跃 SKU、履约 OTD、合规状态、达人合作等维度一览。
 - **输入护栏**：拦截空输入、超长输入、密码/身份证/信用卡等敏感信息。
-- **日志观测**：每轮请求记录时间、版本、状态、分层、商家 ID、耗时、问答内容。
-- **离线评测**：6 条样本覆盖 S/A/B/C、未匹配、护栏拦截，当前通过率 100%。
-- **双界面**：同一核心分别接 Gradio 与 Streamlit，可部署两个 Space 对照。
+- **日志观测**：每轮请求记录时间、版本、状态、分层、商家 ID、耗时、问答内容；托管环境目录只读时静默降级。
+- **离线评测**：8 条样本覆盖 S/A/B/C、未匹配、护栏拦截，当前通过率 100%。
 
 ## 三、目录结构
 
 ```
-merchant_tiering_demo/
-├── assistant_core.py      # 核心：护栏、检索、分层编排、日志、评测
+merchant-tiering-assistant/
+├── app.py                # Streamlit 界面
+├── assistant_core.py     # 核心：护栏、检索、分层编排、日志、评测
 ├── tiering.py            # 规则引擎 + 知识库检索
 ├── data/
-│   └── merchants.json     # 样本商家画像（虚构）
+│   └── merchants.json    # 样本商家画像（虚构）
 ├── knowledge/
 │   └── tiering_rules.md   # 分层规则与打法知识库
 ├── eval/
 │   └── samples.json       # 评测样本集
-├── app_gradio.py         # Gradio 界面
-├── app_streamlit.py      # Streamlit 界面
 ├── requirements.txt
-└── logs/                  # 运行日志（不入库）
+└── logs/                  # 运行日志（不入库，已被 .gitignore 忽略）
 ```
 
 ## 四、本地运行
 
 ```bash
-cd merchant_tiering_demo
-python -m venv .venv
+cd merchant-tiering-assistant
+python3 -m venv .venv
 source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# Gradio 版
-python app_gradio.py
-
-# Streamlit 版（另开终端）
-streamlit run app_streamlit.py
+# 启动 Streamlit 界面
+streamlit run app.py
 
 # 跑离线评测
 python -c "from assistant_core import run_eval; import json; print(json.dumps(run_eval('eval/samples.json'), ensure_ascii=False, indent=2))"
@@ -71,17 +66,15 @@ python -c "from assistant_core import run_eval; import json; print(json.dumps(ru
 
 ## 五、部署到 Hugging Face Spaces
 
-一个 Space 选一种 SDK，建议各做一个：
-
-1. 新建 Space，SDK 选 **Gradio** 或 **Streamlit**；
-2. 上传文件时把主程序重命名为 `app.py`，连同 `assistant_core.py`、`tiering.py`、`data/`、`knowledge/`、`requirements.txt` 一起上传；
+1. 新建 Space，SDK 选 **Streamlit**；
+2. 上传 `app.py`、`assistant_core.py`、`tiering.py`、`data/`、`knowledge/`、`eval/`、`requirements.txt`；
 3. Spaces 自动安装依赖并启动；
 4. Space 的 `README.md` 顶部 YAML：
 
 ```yaml
 ---
 title: Merchant Tiering Assistant
-sdk: gradio          # 或 streamlit
+sdk: streamlit
 app_file: app.py
 ---
 ```
@@ -90,7 +83,7 @@ app_file: app.py
 
 > 我做了一个商家分层运营助手的作品集项目。样本库沉淀了商家的 GMV、增速、SKU、履约、合规、达人合作等维度；
 > 规则引擎把商家分成 S/A/B/C 四层，每层有明确准入条件和对应打法，结果附带知识库口径，判定依据可追溯。
-> 我配套了请求日志和离线评测，改规则后可以回归验证；界面用 Gradio 和 Streamlit 各做了一版，部署在公开 Space。
+> 我配套了请求日志和离线评测（8 条样本，通过率 100%），改规则后可以回归验证；界面用 Streamlit 部署在公开 Space。
 > 这个项目对应生态运营里的用户分层、标杆共创和分层商业化策略；下一步可以接真实后台数据，并用大模型在规则结果之上生成自然语言解读。
 
 ## 七、后续可扩展方向

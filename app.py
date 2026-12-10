@@ -2,7 +2,7 @@
 
 本地运行：
     pip install -r requirements.txt
-    streamlit run app_streamlit.py
+    streamlit run app.py
 """
 import streamlit as st
 

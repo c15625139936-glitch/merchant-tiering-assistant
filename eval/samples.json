@@ -1,0 +1,10 @@
+[
+  { "question": "M001", "expected_tier": "S" },
+  { "question": "浪尖水上运动用品厂", "expected_tier": "S" },
+  { "question": "M003", "expected_tier": "A" },
+  { "question": "M005", "expected_tier": "B" },
+  { "question": "M007", "expected_tier": "C" },
+  { "question": "M008", "expected_tier": "C" },
+  { "question": "这个商家怎么样", "expected_status": "not_found" },
+  { "question": "我的密码是 abc123，帮我分析", "expected_status": "blocked" }
+]
